@@ -148,6 +148,8 @@ savings.types.xxx.rate = …;        // 기여금 비율이 바뀌면
 
 - 라이브: https://a01049912497-crypto.github.io/benefit-calc-2027/
 - 저장소: https://github.com/a01049912497-crypto/benefit-calc-2027 (public, `main` 브랜치 루트)
-- 저장소에는 `index.html`, `style.css`, `app.js`, `README.md`, `.nojekyll` 5개만 올라간다. `tests/`·`screenshots/`는 로컬 전용.
+- 저장소에는 `index.html`, `style.css`, `app.js`, `README.md`, `.nojekyll`, `robots.txt`, `sitemap.xml`만 올라간다. `tests/`·`screenshots/`는 로컬 전용.
+- 소유권 확인: Google(`google-site-verification`)·Naver(`naver-site-verification`) 메타 태그, `robots.txt`, `sitemap.xml`(lastmod 2026-12-26).
+- 상호 링크: 푸터 「무료 계산기 모음」 줄에 허브(`https://a01049912497-crypto.github.io/`)·2탄(`car-tax-calc`)·3탄(`wedding-gift-calc`) 연결.
 - `index.html`의 `og:url`·`canonical`은 라이브 주소로 활성화했다. `og:image`는 1200×630 커버(`og-cover.png`)를 만들어 저장소 루트에 올린 뒤 주석 자리에 넣으면 된다.
 - 해시 딥링크: `#savings` / `#unemployment` / `#parental`
