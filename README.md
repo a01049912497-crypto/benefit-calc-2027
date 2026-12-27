@@ -2,7 +2,7 @@
 
 땅끝 청년어부 생존 노트(`https://blog.naver.com/vinza99`)의 무료 웹 계산기.
 순수 HTML/CSS/JS 정적 파일 3개 + 테스트 1개로, **서버비 0원(GitHub Pages)** 으로 배포할 수 있다.
-입력값은 브라우저 안에서만 계산하고 서버로 보내지 않는다. 외부에서 불러오는 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`) 하나뿐이다.
+입력값은 브라우저 안에서만 계산하고 서버로 보내지 않는다. 외부에서 불러오는 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`)와 Google 태그(GA4 `G-Y04ZNLBHTT`, `https://www.googletagmanager.com/gtag/js?id=G-Y04ZNLBHTT`) 두 개다. 쿠팡 파트너스 링크 클릭 시 GA4 `partner_click` 이벤트를 보낸다.
 
 - 기준 확인일: **2026-12-26**
 - 확인한 공식 자료: 금융위원회 보도·카드뉴스, 고용노동부 고시·카드뉴스, 고용보험법·시행령, 조세특례제한법, 보조금24, 고용24
