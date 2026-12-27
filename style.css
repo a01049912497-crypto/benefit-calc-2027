@@ -1068,3 +1068,30 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 쿠팡 파트너스 다이나믹 배너 (고객 관심 기반 추천 · 320×140) ---------- */
+.partner-banner-card {
+  margin-top: 14px;
+}
+
+.partner-banner {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.partner-banner:has(iframe) {
+  min-height: 140px;
+}
+
+.partner-banner ins {
+  max-width: 100%;
+}
+
+.partner-banner iframe {
+  display: block;
+  max-width: 100%;
+  border: 0;
+}

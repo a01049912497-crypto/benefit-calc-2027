@@ -2,7 +2,7 @@
 
 땅끝 청년어부 생존 노트(`https://blog.naver.com/vinza99`)의 무료 웹 계산기.
 순수 HTML/CSS/JS 정적 파일 3개 + 테스트 1개로, **서버비 0원(GitHub Pages)** 으로 배포할 수 있다.
-외부 라이브러리·CDN·추적 스크립트·서버 전송이 전혀 없다(입력값은 브라우저 안에서만 계산).
+입력값은 브라우저 안에서만 계산하고 서버로 보내지 않는다. 외부에서 불러오는 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`) 하나뿐이다.
 
 - 기준 확인일: **2026-12-26**
 - 확인한 공식 자료: 금융위원회 보도·카드뉴스, 고용노동부 고시·카드뉴스, 고용보험법·시행령, 조세특례제한법, 보조금24, 고용24
@@ -120,7 +120,7 @@ python3 tests/run_tests.py
 - 「결과 복사하기」「공유하기」: 카톡·당근·블로그에 붙여 넣기 좋은 텍스트 요약을 클립보드에 복사(모바일에서는 `navigator.share`, 안 되면 복사).
 - 모바일 390px: 슬라이더+숫자 입력 동기화, 빠른 선택 칩, 하단 고정 「결과 보기」 미니바(결과 카드가 화면에 들어오면 자동으로 숨음).
 - 광고 슬롯: 각 결과 카드 안에 **주석 처리된** `.ad-slot` + `adsbygoogle` 블록 3곳. 애드센스 승인 후 주석을 풀고 `data-ad-client`·`data-ad-slot`만 채우면 된다(지금은 빈 박스도 보이지 않음).
-- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`2027 가계부 살펴보기 →`, `https://link.coupang.com/a/jOMg9Ulfci`, `target="_blank" rel="sponsored noopener noreferrer"`).
+- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`2027 가계부 살펴보기 →`, `https://link.coupang.com/a/jOMg9Ulfci`, `target="_blank" rel="sponsored noopener"` — 쿠팡 Akamai Referer 차단 완화를 위해 noreferrer 제거). 탭 3개 공용으로 결과 섹션 하단 `.partner-banner-card`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 스크립트 1회만 실행해 가운데 정렬로 붙였다.
 - SEO: `title`, `description`, `keywords`, `og:title`, `og:description`, `og:site_name`, `og:locale`, `twitter:card`, JSON-LD(`WebApplication`, 무료), 파비콘(SVG data URI).
   - 배포 후 `index.html`의 주석 처리된 `og:url`·`og:image`·`canonical`에 실제 절대 주소를 넣을 것(카톡 미리보기·검색 노출).
 - 면책 문구(푸터): 「참고용 모의 계산 결과이며, 실제 지급액은 고용노동부·서민금융진흥원 심사 기준으로 확정됩니다.」 + 공식 링크 6개(고용24, 청년미래적금, 서민금융진흥원, 고용노동부, 금융위원회, 최저임금위원회).
