@@ -11,10 +11,10 @@
 
 ```
 web-tools/benefit-calc-2027/
-├── index.html              ← 페이지 본체 (탭 3개: 청년미래적금 / 실업급여 / 육아휴직, SEO·OG 메타, JSON-LD)
+├── index.html              ← 페이지 본체 (탭 3개: 청년미래적금 / 실업급여 / 육아휴직, 아래 계산 기준·비교표 2개·FAQ 5개·공식 출처, SEO·OG 메타, WebApplication·FAQPage JSON-LD)
 ├── style.css               ← 스틸블루 #5B89A8 · 테두리 #E5EAF0 · 화이트 카드, 모바일 390px 우선
 ├── app.js                  ← 계산 로직(순수 함수) + UI 바인딩. 상단 STANDARDS 상수만 고치면 해마다 갱신
-├── tests/run_tests.py      ← Playwright로 JS 단위 테스트 15건 + UI·레이아웃 테스트 26건 = 41건
+├── tests/run_tests.py      ← Playwright로 JS 단위 테스트 15건 + UI·레이아웃 테스트 33건 = 48건
 ├── screenshots/            ← 모바일 390px(첫 화면·3탭) / 데스크톱 1280px(3탭) 검증 스크린샷
 └── README.md
 ```
@@ -31,7 +31,7 @@ PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw_browsers \
 python3 tests/run_tests.py
 ```
 
-최근 실행 결과: **41개 통과 / 0개 실패**, 콘솔 오류 0건, 페이지 오류 0건, 모바일 390px 가로 넘침 0건.
+최근 실행 결과: **48개 통과 / 0개 실패**, 콘솔 오류 0건, 페이지 오류 0건, 모바일 390px 가로 넘침 0건.
 
 ## 3탭 계산식과 기준 수치 (2026-12-26 확인)
 
