@@ -121,6 +121,7 @@ python3 tests/run_tests.py
 - 모바일 390px: 슬라이더+숫자 입력 동기화, 빠른 선택 칩, 하단 고정 「결과 보기」 미니바(결과 카드가 화면에 들어오면 자동으로 숨음).
 - 광고 슬롯: 각 결과 카드 안에 **주석 처리된** `.ad-slot` + `adsbygoogle` 블록 3곳. 애드센스 승인 후 주석을 풀고 `data-ad-client`·`data-ad-slot`만 채우면 된다(지금은 빈 박스도 보이지 않음).
 - 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`2027 가계부 살펴보기 →`, `https://link.coupang.com/a/jOMg9Ulfci`, `target="_blank" rel="sponsored noopener"` — 쿠팡 Akamai Referer 차단 완화를 위해 noreferrer 제거). 탭 3개 공용으로 결과 섹션 하단 `.partner-banner-card`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 스크립트 1회만 실행해 가운데 정렬로 붙였다.
+- `#guide` SEO 본문(2026-12-30 초보용 가독성 개편): 맨 위 큰 숫자 3줄 요약 박스(청년미래적금 일반형 2,055만 원 · 실업급여 하한 1일 68,480원 · 육아휴직 최대 월 250만 원) → 제도별 미니 카드(한 문장 = 한 줄) → 「3초 만에 내 칸 찾기」 2열 표 2개(세 제도 요약 3행 · 내 경우 7행, 390px 가로 스크롤 0) → FAQ 5개(답변은 문장마다 `.faq-line`으로 한 줄씩, `FAQPage` JSON-LD 문구는 글자 그대로 동일) → 공식 출처 7개. 문구가 바뀌면 JSON-LD와 화면 FAQ를 같이 고쳐야 테스트가 통과한다.
 - SEO: `title`, `description`, `keywords`, `og:title`, `og:description`, `og:site_name`, `og:locale`, `twitter:card`, JSON-LD(`WebApplication`, 무료), 파비콘(SVG data URI).
   - 배포 후 `index.html`의 주석 처리된 `og:url`·`og:image`·`canonical`에 실제 절대 주소를 넣을 것(카톡 미리보기·검색 노출).
 - 면책 문구(푸터): 「참고용 모의 계산 결과이며, 실제 지급액은 고용노동부·서민금융진흥원 심사 기준으로 확정됩니다.」 + 공식 링크 6개(고용24, 청년미래적금, 서민금융진흥원, 고용노동부, 금융위원회, 최저임금위원회).
