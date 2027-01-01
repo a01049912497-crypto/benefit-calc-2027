@@ -14,7 +14,7 @@ web-tools/benefit-calc-2027/
 ├── index.html              ← 페이지 본체 (탭 3개: 청년미래적금 / 실업급여 / 육아휴직, 아래 계산 기준·비교표 2개·FAQ 5개·공식 출처, SEO·OG 메타, WebApplication·FAQPage JSON-LD)
 ├── style.css               ← 스틸블루 #5B89A8 · 테두리 #E5EAF0 · 화이트 카드, 모바일 390px 우선
 ├── app.js                  ← 계산 로직(순수 함수) + UI 바인딩. 상단 STANDARDS 상수만 고치면 해마다 갱신
-├── tests/run_tests.py      ← Playwright로 JS 단위 테스트 15건 + UI·레이아웃 테스트 33건 = 48건
+├── tests/run_tests.py      ← Playwright로 JS 단위 테스트 15건 + UI·레이아웃 테스트 34건 = 49건
 ├── screenshots/            ← 모바일 390px(첫 화면·3탭) / 데스크톱 1280px(3탭) 검증 스크린샷
 └── README.md
 ```
@@ -31,7 +31,7 @@ PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw_browsers \
 python3 tests/run_tests.py
 ```
 
-최근 실행 결과: **48개 통과 / 0개 실패**, 콘솔 오류 0건, 페이지 오류 0건, 모바일 390px 가로 넘침 0건.
+최근 실행 결과: **49개 통과 / 0개 실패**, 콘솔 오류 0건, 페이지 오류 0건, 모바일 390px 가로 넘침 0건.
 
 ## 3탭 계산식과 기준 수치 (2026-12-26 확인)
 
@@ -120,7 +120,7 @@ python3 tests/run_tests.py
 - 「결과 복사하기」「공유하기」: 카톡·당근·블로그에 붙여 넣기 좋은 텍스트 요약을 클립보드에 복사(모바일에서는 `navigator.share`, 안 되면 복사).
 - 모바일 390px: 슬라이더+숫자 입력 동기화, 빠른 선택 칩, 하단 고정 「결과 보기」 미니바(결과 카드가 화면에 들어오면 자동으로 숨음).
 - 광고 슬롯: 각 결과 카드 안에 **주석 처리된** `.ad-slot` + `adsbygoogle` 블록 3곳. 애드센스 승인 후 주석을 풀고 `data-ad-client`·`data-ad-slot`만 채우면 된다(지금은 빈 박스도 보이지 않음).
-- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`2027 가계부 살펴보기 →`, `https://link.coupang.com/a/jOMg9Ulfci`, `target="_blank" rel="sponsored noopener"` — 쿠팡 Akamai Referer 차단 완화를 위해 noreferrer 제거). 탭 3개 공용으로 결과 섹션 하단 `.partner-banner-card`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 스크립트 1회만 실행해 가운데 정렬로 붙였다.
+- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`2027 가계부 살펴보기 →`, `https://link.coupang.com/a/jOMg9Ulfci`, `target="_blank" rel="sponsored noopener"` — 쿠팡 Akamai Referer 차단 완화를 위해 noreferrer 제거). 탭 3개 공용으로 **계산기 패널(활성 탭 결과) 바로 아래·`#guide` SEO 본문 위** `.partner-banner-card`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 스크립트 1회만 실행해 가운데 정렬로 붙였다(2027-01-01 맨 하단에서 위로 이동). 배너 바로 아래 `.partner-banner-note`로 공정위 대가성 고지 문구를 한 번 더 붙여, 배너가 보이는 곳에 고지가 항상 같이 붙는다(상단 `.partner-disclosure` 바도 그대로 유지).
 - `#guide` SEO 본문(2026-12-30 초보용 가독성 개편): 맨 위 큰 숫자 3줄 요약 박스(청년미래적금 일반형 2,055만 원 · 실업급여 하한 1일 68,480원 · 육아휴직 최대 월 250만 원) → 제도별 미니 카드(한 문장 = 한 줄) → 「3초 만에 내 칸 찾기」 2열 표 2개(세 제도 요약 3행 · 내 경우 7행, 390px 가로 스크롤 0) → FAQ 5개(답변은 문장마다 `.faq-line`으로 한 줄씩, `FAQPage` JSON-LD 문구는 글자 그대로 동일) → 공식 출처 7개. 문구가 바뀌면 JSON-LD와 화면 FAQ를 같이 고쳐야 테스트가 통과한다.
 - SEO: `title`, `description`, `keywords`, `og:title`, `og:description`, `og:site_name`, `og:locale`, `twitter:card`, JSON-LD(`WebApplication`, 무료), 파비콘(SVG data URI).
   - 배포 후 `index.html`의 주석 처리된 `og:url`·`og:image`·`canonical`에 실제 절대 주소를 넣을 것(카톡 미리보기·검색 노출).

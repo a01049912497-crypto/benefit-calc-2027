@@ -1096,6 +1096,17 @@ input[type="range"]::-moz-range-thumb {
   border: 0;
 }
 
+/* 공정위 대가성 고지 — 다이나믹 배너 바로 아래에 항상 붙는 문구 */
+.partner-banner-note {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted, #66798A);
+}
+
 /* ---------- 계산 기준·비교표·FAQ·공식 출처 (검색 유입용 본문 · 초보용 가독성) ---------- */
 .seo-card { margin-top: 14px; }
 
